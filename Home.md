@@ -1,38 +1,35 @@
-# Roteiro da urna eletrônica em Java
+# Urna eletrônica em Java
 
-Pessoal, deixei este roteiro para vocês conseguirem fazer os testes no próprio computador e aproveitar o que já montaram no projeto. Comecem com a tela em memória, confiram a digitação e a foto e deixem a conexão com o banco para depois. Em cada aula tem um resultado para comparar com o de vocês.
+Pessoal, comecem pelo tipo de projeto que o grupo já usa. Em cada aula vocês vão encontrar o conceito, uma experiência pequena, o código e o que observar no resultado. Para a entrega, as duas turmas usam Swing. JavaFX fica como prática complementar.
 
-O material serve à **extensão da manhã (Urna Cidadã)** e à **AV3 da noite**. A interface pedida para a entrega é **Swing**. JavaFX ficou como prática complementar.
+## Por onde começar
 
-## Qual caminho eu sigo?
+Se o grupo já tem um projeto Java simples no IntelliJ ou no NetBeans, abram [Primeiro projeto Java comum](https://github.com/NirtonAfonso/Tutorial-Firebase/wiki/Projeto-Java-comum). Quem já tem um `pom.xml` ou quer migrar pode começar por [Primeiro projeto Maven e migração](https://github.com/NirtonAfonso/Tutorial-Firebase/wiki/Projeto-Maven). Depois as duas trilhas se encontram na aula de Swing. Para baixar os códigos, usem **Code → Download ZIP** na [página do repositório](https://github.com/NirtonAfonso/Tutorial-Firebase), extraiam o ZIP e abram só a pasta do exercício. Cada pasta Maven tem seu próprio POM. No Java comum, os fontes ficam em `src`.
 
-- **Já tenho um projeto Java comum.** Podem manter o projeto e aproveitar as telas. Para o banco, vamos adicionar o Gson e usar o Firestore pela API REST. [Projeto Java comum](https://github.com/NirtonAfonso/Tutorial-Firebase/wiki/Projeto-Java-comum) → [Swing e fotos](https://github.com/NirtonAfonso/Tutorial-Firebase/wiki/Swing-e-fotos) → [Tratamento de erros](https://github.com/NirtonAfonso/Tutorial-Firebase/wiki/Tratamento-de-erros) → [Banco no Firebase](https://github.com/NirtonAfonso/Tutorial-Firebase/wiki/Banco-no-Firebase) → [Firestore sem Maven](https://github.com/NirtonAfonso/Tutorial-Firebase/wiki/Firestore-sem-Maven)
-- **Já uso Maven ou quero migrar.** Abram o projeto pelo `pom.xml`. A aula ensina também como levar as classes, os JARs e as fotos de um projeto iniciado. [Projeto Maven](https://github.com/NirtonAfonso/Tutorial-Firebase/wiki/Projeto-Maven) → [Swing e fotos](https://github.com/NirtonAfonso/Tutorial-Firebase/wiki/Swing-e-fotos) → [Tratamento de erros](https://github.com/NirtonAfonso/Tutorial-Firebase/wiki/Tratamento-de-erros) → [Banco no Firebase](https://github.com/NirtonAfonso/Tutorial-Firebase/wiki/Banco-no-Firebase) → [Firestore com Maven](https://github.com/NirtonAfonso/Tutorial-Firebase/wiki/Firestore-com-Maven)
+## Sequência das aulas
 
-Depois de conectar ao banco, sigam para [Roteiro da entrega](https://github.com/NirtonAfonso/Tutorial-Firebase/wiki/Roteiro-da-entrega). Quem quiser montar uma versão de treino em JavaFX encontra na aula de [JavaFX](https://github.com/NirtonAfonso/Tutorial-Firebase/wiki/JavaFX) os passos para os dois caminhos.
+1. [Primeiro projeto Java comum](https://github.com/NirtonAfonso/Tutorial-Firebase/wiki/Projeto-Java-comum)
+2. [Primeiro projeto Maven e migração](https://github.com/NirtonAfonso/Tutorial-Firebase/wiki/Projeto-Maven)
+3. [Swing, eventos e fotos](https://github.com/NirtonAfonso/Tutorial-Firebase/wiki/Swing-e-fotos)
+4. [Exceções e recuperação](https://github.com/NirtonAfonso/Tutorial-Firebase/wiki/Tratamento-de-erros)
+5. [Banco de dados e Firestore](https://github.com/NirtonAfonso/Tutorial-Firebase/wiki/Banco-no-Firebase)
+6. [Firestore em Java comum](https://github.com/NirtonAfonso/Tutorial-Firebase/wiki/Firestore-sem-Maven)
+7. [Firestore com Maven](https://github.com/NirtonAfonso/Tutorial-Firebase/wiki/Firestore-com-Maven)
+8. [JavaFX](https://github.com/NirtonAfonso/Tutorial-Firebase/wiki/JavaFX)
+9. [Apuração e entrega](https://github.com/NirtonAfonso/Tutorial-Firebase/wiki/Roteiro-da-entrega)
 
-## Índice das aulas
+## Código de cada prática
 
-| Aula | O que vocês vão fazer |
-| --- | --- |
-| [Projeto Java comum](https://github.com/NirtonAfonso/Tutorial-Firebase/wiki/Projeto-Java-comum) | Criar ou aproveitar um projeto no IntelliJ e no NetBeans, rodar a urna e adicionar JARs. |
-| [Projeto Maven](https://github.com/NirtonAfonso/Tutorial-Firebase/wiki/Projeto-Maven) | Criar, abrir, compilar ou migrar o projeto. Entender o POM, as bibliotecas e os recursos. |
-| [Swing e fotos](https://github.com/NirtonAfonso/Tutorial-Firebase/wiki/Swing-e-fotos) | Montar o teclado, conferir os controles e exibir nome, partido e foto no momento certo. |
-| [Tratamento de erros](https://github.com/NirtonAfonso/Tutorial-Firebase/wiki/Tratamento-de-erros) | Tratar dados inválidos, foto ausente e falhas de rede sem travar a janela. |
-| [Banco no Firebase](https://github.com/NirtonAfonso/Tutorial-Firebase/wiki/Banco-no-Firebase) | Criar o banco e cadastrar os dois candidatos que serão usados para treinar. |
-| [Firestore sem Maven](https://github.com/NirtonAfonso/Tutorial-Firebase/wiki/Firestore-sem-Maven) | Configurar Authentication, publicar regras, usar o Gson e rodar a tela conectada pelo proxy REST. |
-| [Firestore com Maven](https://github.com/NirtonAfonso/Tutorial-Firebase/wiki/Firestore-com-Maven) | Usar o Admin SDK, testar leitura e gravação e ligar a tela ao repositório Firestore. |
-| [JavaFX](https://github.com/NirtonAfonso/Tutorial-Firebase/wiki/JavaFX) | Instalar o SDK à parte ou usar o plugin do Maven e comparar a segunda interface. |
-| [Roteiro da entrega](https://github.com/NirtonAfonso/Tutorial-Firebase/wiki/Roteiro-da-entrega) | Adaptar o treino aos dois cargos, testar a apuração e conferir a entrega de cada turma. |
+| Assunto | Java comum | Maven |
+| --- | --- | --- |
+| Primeiro botão | [Exemplo Java comum](https://github.com/NirtonAfonso/Tutorial-Firebase/tree/main/exemplos/java-comum/01-primeiro-botao) | [Exemplo Maven](https://github.com/NirtonAfonso/Tutorial-Firebase/tree/main/exemplos/maven/01-primeiro-botao) |
+| Teclado Swing e fotos | [Exemplo Java comum](https://github.com/NirtonAfonso/Tutorial-Firebase/tree/main/exemplos/java-comum/02-swing-e-fotos) | [Exemplo Maven](https://github.com/NirtonAfonso/Tutorial-Firebase/tree/main/exemplos/maven/02-swing-e-fotos) |
+| Exceções na leitura | [Exemplo Java comum](https://github.com/NirtonAfonso/Tutorial-Firebase/tree/main/exemplos/java-comum/03-excecoes) | [Exemplo Maven](https://github.com/NirtonAfonso/Tutorial-Firebase/tree/main/exemplos/maven/03-excecoes) |
+| Memória e persistência | [Exemplo Java comum](https://github.com/NirtonAfonso/Tutorial-Firebase/tree/main/exemplos/java-comum/04-persistencia) | [Exemplo Maven](https://github.com/NirtonAfonso/Tutorial-Firebase/tree/main/exemplos/maven/04-persistencia) |
+| Conexão com o Firestore | [Exemplo Java comum](https://github.com/NirtonAfonso/Tutorial-Firebase/tree/main/exemplos/java-comum/05-firestore) | [Exemplo Maven](https://github.com/NirtonAfonso/Tutorial-Firebase/tree/main/exemplos/maven/05-firestore) |
+| Interface JavaFX | [Exemplo Java comum](https://github.com/NirtonAfonso/Tutorial-Firebase/tree/main/exemplos/java-comum/06-javafx) | [Exemplo Maven](https://github.com/NirtonAfonso/Tutorial-Firebase/tree/main/exemplos/maven/06-javafx) |
+| Zerésima e apuração | [Exemplo Java comum](https://github.com/NirtonAfonso/Tutorial-Firebase/tree/main/exemplos/java-comum/07-apuracao) | [Exemplo Maven](https://github.com/NirtonAfonso/Tutorial-Firebase/tree/main/exemplos/maven/07-apuracao) |
 
-## Primeiro teste
-
-Baixem o [código de exemplo](https://github.com/NirtonAfonso/Tutorial-Firebase) em **Code → Download ZIP**. Abram um terminal na pasta do projeto e confiram `java -version` e `javac -version`. Os dois devem indicar **JDK 21**. Para abrir a primeira janela em Java comum, rodem:
-
-```text
-java exemplos/primeiro-botao/TeclaSwing.java
-```
-
-O visor começa como `_` e mostra `7` ao clicar na tecla. A urna de treino completa mostra a foto de Júlia só depois de vocês digitarem **07**. Esse é o primeiro teste da tela nos dois caminhos.
+**Primeira conferência.** Cliquem em `7` na janela do primeiro botão. No segundo exemplo Swing, digitem `0`, observem o visor sem foto e só então apertem `7`. Se algo falhar, anotem a última etapa que funcionou antes de mudar o código.
 
 **Nirton Afonso** · Programação Orientada a Objetos

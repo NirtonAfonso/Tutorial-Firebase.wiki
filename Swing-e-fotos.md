@@ -2,21 +2,43 @@
 
 [Voltar ao roteiro](https://github.com/NirtonAfonso/Tutorial-Firebase/wiki) · [Preparo com Java comum](https://github.com/NirtonAfonso/Tutorial-Firebase/wiki/Projeto-Java-comum) · [Preparo com Maven](https://github.com/NirtonAfonso/Tutorial-Firebase/wiki/Projeto-Maven) · [Próxima aula: exceções](https://github.com/NirtonAfonso/Tutorial-Firebase/wiki/Tratamento-de-erros)
 
+**Arquivos desta prática** · [Exemplo Java comum](https://github.com/NirtonAfonso/Tutorial-Firebase/tree/main/exemplos/java-comum/02-swing-e-fotos) · [Exemplo Maven](https://github.com/NirtonAfonso/Tutorial-Firebase/tree/main/exemplos/maven/02-swing-e-fotos). Para o primeiro clique, usem [Exemplo Java comum](https://github.com/NirtonAfonso/Tutorial-Firebase/tree/main/exemplos/java-comum/01-primeiro-botao) · [Exemplo Maven](https://github.com/NirtonAfonso/Tutorial-Firebase/tree/main/exemplos/maven/01-primeiro-botao).
+
+## O que acontece entre abrir a janela e apertar uma tecla?
+
+Em um programa de console, normalmente o `main` faz uma pergunta e espera a resposta. Em uma **interface gráfica**, o programa monta a janela e passa a responder a acontecimentos: um clique, uma tecla ou o fechamento da janela. Swing é a biblioteca do JDK que oferece esses componentes. Um **evento** representa o que ocorreu. O **listener** é o código que vocês registram para reagir àquele evento.
+
+Abram `TeclaSwing`. Leiam pela ordem de execução. Primeiro o programa cria uma janela, um rótulo e um botão. Em `addActionListener`, ele cadastra uma reação para depois. Em `setVisible(true)`, a janela aparece ainda com `_`. Só o clique executa `visor.setText("7")`. Troquem o texto do botão por `8`, sem mexer no listener. O que o visor mostra? Continua mostrando `7`, porque a legenda do botão e o conteúdo escrito no visor são duas propriedades independentes.
+
+Uma janela contém componentes. O **layout** decide como distribuir o espaço quando a janela muda de tamanho. Usem um painel para agrupar as teclas em grade e outro para os dados do candidato. Na urna maior, guardamos a sequência digitada em um objeto que representa a votação. O rótulo apenas mostra o estado desse objeto. Guardem o número como texto para preservar o primeiro zero de `07`.
+
+```mermaid
+flowchart TD
+    A["Clique em um dígito"] --> B["Atualizar número no modelo"]
+    B --> C{"Número completo?"}
+    C -->|Ainda falta dígito| D["Mostrar prefixo e limpar foto"]
+    C -->|Sim| E{"Candidato cadastrado?"}
+    E -->|Sim| F["Mostrar nome, partido e foto"]
+    E -->|Não| G["Mostrar aviso de voto nulo"]
+```
+
+O Swing usa uma fila para desenhar a janela e entregar eventos. A **Event Dispatch Thread (EDT)** processa essa fila. Se o listener esperar vários segundos pelo banco, o próximo clique e a repintura ficam esperando também. A aula de exceções retoma esse mesmo botão para mostrar como o `SwingWorker` devolve o resultado à tela.
+
 Vamos começar com um cargo de treino e dois candidatos inventados. A ideia é vocês conseguirem ver o efeito de cada botão primeiro. Depois fica bem mais fácil colocar isso na tela que o grupo já começou.
 
 ## Comecem com um único botão
 
-Se vocês ainda estão com um projeto Java simples, abram [TeclaSwing.java](https://github.com/NirtonAfonso/Tutorial-Firebase/blob/main/exemplos/primeiro-botao/TeclaSwing.java). Dá para copiar essa classe para um projeto Java comum e rodar o `main` no IntelliJ, ou testar diretamente pelo terminal com JDK 21, na pasta deste repositório.
+Se vocês ainda estão com um projeto Java simples, abram [TeclaSwing.java](https://github.com/NirtonAfonso/Tutorial-Firebase/blob/main/exemplos/java-comum/01-primeiro-botao/src/TeclaSwing.java). Dá para copiar essa classe para um projeto Java comum e rodar o `main` no IntelliJ, ou testar diretamente pelo terminal com JDK 21, na pasta deste repositório.
 
 ```bash
-java exemplos/primeiro-botao/TeclaSwing.java
+java exemplos/java-comum/01-primeiro-botao/src/TeclaSwing.java
 ```
 
 A janela abre com um `_`. Cliquem em `7` e vejam o texto mudar. O botão tem um texto próprio e o visor tem outro. O método `addActionListener` recebe o que deve acontecer no clique. No código, `evento -> { ... }` é uma lambda. A parte dentro das chaves é executada quando o evento do botão acontece. Já `SwingUtilities.invokeLater` inicia a montagem da tela na thread do Swing.
 
 ## Rodem a urna
 
-Com **Java comum**, sigam os [comandos do JDK](https://github.com/NirtonAfonso/Tutorial-Firebase/blob/main/aulas/00-java-comum.md#3-executem-a-urna-de-treino-sem-banco) ou abram o `main` de [UrnaSwing.java](https://github.com/NirtonAfonso/Tutorial-Firebase/blob/main/src/main/java/br/edu/urna/swing/UrnaSwing.java) na IDE depois de copiar as classes indicadas no roteiro. Com **Maven**, na pasta com `pom.xml`, executem `mvn compile exec:java` ou rodem o mesmo `main` na IDE. Nas duas trilhas o teste é em memória.
+Com **Java comum**, sigam os [comandos do JDK](https://github.com/NirtonAfonso/Tutorial-Firebase/wiki/Projeto-Java-comum#3-executem-a-urna-de-treino-sem-banco) ou abram o `main` de [UrnaSwing.java](https://github.com/NirtonAfonso/Tutorial-Firebase/blob/main/exemplos/java-comum/02-swing-e-fotos/src/br/edu/urna/swing/UrnaSwing.java) na IDE depois de copiar as classes indicadas no roteiro. Com **Maven**, abram a pasta `exemplos/maven/02-swing-e-fotos` e executem `mvn compile exec:java` ou rodem o mesmo `main` na IDE. Nas duas trilhas o teste é em memória.
 
 | Façam isto | Observem isto |
 | --- | --- |
@@ -30,11 +52,7 @@ Com **Java comum**, sigam os [comandos do JDK](https://github.com/NirtonAfonso/T
 
 ![Visor no primeiro dígito](https://github.com/NirtonAfonso/Tutorial-Firebase/blob/main/imagens/swing-numero-incompleto.png?raw=true)
 
-[Ver a captura no repositório](https://github.com/NirtonAfonso/Tutorial-Firebase/blob/main/imagens/swing-numero-incompleto.png)
-
 ![Visor após completar 07](https://github.com/NirtonAfonso/Tutorial-Firebase/blob/main/imagens/swing-numero-completo.png?raw=true)
-
-[Ver a captura no repositório](https://github.com/NirtonAfonso/Tutorial-Firebase/blob/main/imagens/swing-numero-completo.png)
 
 ## Desenhem o básico antes de preencher a urna
 
@@ -46,7 +64,7 @@ Com **Java comum**, sigam os [comandos do JDK](https://github.com/NirtonAfonso/T
 | `JButton` | Dígitos e ações. `addActionListener` executa o código do clique. |
 | `BorderLayout` e `GridLayout` | O primeiro coloca o visor ao lado do teclado. O segundo organiza as teclas em grade. |
 
-Quem estiver no IntelliJ pode escrever a tela em Java, como fiz no [PainelSwing.java](https://github.com/NirtonAfonso/Tutorial-Firebase/blob/main/src/main/java/br/edu/urna/swing/PainelSwing.java). Comecem com uma janela, um `JPanel` e um botão. Abaixo está a ideia do clique. O botão informa o número ao objeto `votacao` e manda a tela se redesenhar.
+Quem estiver no IntelliJ pode escrever a tela em Java, como fiz no [PainelSwing.java](https://github.com/NirtonAfonso/Tutorial-Firebase/blob/main/exemplos/java-comum/02-swing-e-fotos/src/br/edu/urna/swing/PainelSwing.java). Comecem com uma janela, um `JPanel` e um botão. Abaixo está a ideia do clique. O botão informa o número ao objeto `votacao` e manda a tela se redesenhar.
 
 ```java
 var tecla = new JButton("7");
@@ -72,7 +90,7 @@ As imagens são do [tutorial oficial do NetBeans](https://netbeans.apache.org/tu
 
 ## Em que momento a foto aparece?
 
-Em [PainelVotacao.java](https://github.com/NirtonAfonso/Tutorial-Firebase/blob/main/src/main/java/br/edu/urna/dominio/PainelVotacao.java), o número começa como `""` e cada dígito é acrescentado como texto. `"07"` e `"7"` têm comprimentos diferentes, por isso guardar o número como `String` é importante. Quando a quantidade esperada é atingida, a urna procura o número na coleção de candidatos que já carregou. O clique em si só faz essa busca local. O retorno de `candidato()` é um `Optional<Candidato>`. Esse tipo nos permite perguntar `isPresent()` antes de obter o candidato, porque a busca pode vir vazia.
+Em [PainelVotacao.java](https://github.com/NirtonAfonso/Tutorial-Firebase/blob/main/exemplos/java-comum/02-swing-e-fotos/src/br/edu/urna/dominio/PainelVotacao.java), o número começa como `""` e cada dígito é acrescentado como texto. `"07"` e `"7"` têm comprimentos diferentes, por isso guardar o número como `String` é importante. Quando a quantidade esperada é atingida, a urna procura o número na coleção de candidatos que já carregou. O clique em si só faz essa busca local. O retorno de `candidato()` é um `Optional<Candidato>`. Esse tipo nos permite perguntar `isPresent()` antes de obter o candidato, porque a busca pode vir vazia.
 
 ```mermaid
 flowchart TD
@@ -100,8 +118,8 @@ if (selecionado.isPresent()) {
 }
 ```
 
-O método `caminhoDaFoto()` devolve algo como `/fotos/julia.png`. Confiram os [PNGs em src/main/resources/fotos](https://github.com/NirtonAfonso/Tutorial-Firebase/tree/main/src/main/resources/fotos). Se o grupo usar retratos maiores que os do treino, redimensione de forma proporcional para caber no visor antes de usar.
+O método `caminhoDaFoto()` devolve algo como `/fotos/julia.png`. Confiram os [PNGs do exemplo Swing](https://github.com/NirtonAfonso/Tutorial-Firebase/tree/main/exemplos/java-comum/02-swing-e-fotos/recursos/fotos). Se o grupo usar retratos maiores que os do treino, redimensione de forma proporcional para caber no visor antes de usar.
 
-**Para praticar.** Incluam um terceiro candidato fictício em [RepositorioEmMemoria.java](https://github.com/NirtonAfonso/Tutorial-Firebase/blob/main/src/main/java/br/edu/urna/dados/RepositorioEmMemoria.java), com outro número de dois dígitos e um PNG próprio em `resources`. Testem também com o nome do arquivo errado. Quando entenderem por que um caso mostra a imagem e o outro mostra “Sem foto”, sigam para a aula de exceções.
+**Para praticar.** Incluam um terceiro candidato fictício em [RepositorioEmMemoria.java](https://github.com/NirtonAfonso/Tutorial-Firebase/blob/main/exemplos/java-comum/02-swing-e-fotos/src/br/edu/urna/dados/RepositorioEmMemoria.java), com outro número de dois dígitos e um PNG próprio em `recursos/fotos` (Java comum) ou `src/main/resources/fotos` (Maven). Testem também com o nome do arquivo errado. Quando entenderem por que um caso mostra a imagem e o outro mostra “Sem foto”, sigam para a aula de exceções.
 
 Referências [Primeira tela Swing no NetBeans](https://netbeans.apache.org/tutorial/main/kb/docs/java/quickstart-gui/) · [Thread de eventos do Swing](https://docs.oracle.com/javase/tutorial/uiswing/concurrency/dispatch.html) · [Simulador do TSE](https://www.tse.jus.br/hotsites/simulador-de-votacao/).

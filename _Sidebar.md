@@ -1,22 +1,11 @@
-**Urna eletrônica em Java**
+[Início do tutorial](https://github.com/NirtonAfonso/Tutorial-Firebase/wiki)
 
-- [Início](https://github.com/NirtonAfonso/Tutorial-Firebase/wiki)
-
-**Como começar**
-
-- [Projeto Java comum](https://github.com/NirtonAfonso/Tutorial-Firebase/wiki/Projeto-Java-comum)
-- [Projeto Maven](https://github.com/NirtonAfonso/Tutorial-Firebase/wiki/Projeto-Maven)
-
-**Tela e banco**
-
-- [Swing e fotos](https://github.com/NirtonAfonso/Tutorial-Firebase/wiki/Swing-e-fotos)
-- [Tratamento de erros](https://github.com/NirtonAfonso/Tutorial-Firebase/wiki/Tratamento-de-erros)
-- [Banco no Firebase](https://github.com/NirtonAfonso/Tutorial-Firebase/wiki/Banco-no-Firebase)
-- [Firestore sem Maven](https://github.com/NirtonAfonso/Tutorial-Firebase/wiki/Firestore-sem-Maven)
-- [Firestore com Maven](https://github.com/NirtonAfonso/Tutorial-Firebase/wiki/Firestore-com-Maven)
-
-**Para fechar o projeto**
-
-- [JavaFX](https://github.com/NirtonAfonso/Tutorial-Firebase/wiki/JavaFX)
-- [Roteiro da entrega](https://github.com/NirtonAfonso/Tutorial-Firebase/wiki/Roteiro-da-entrega)
-- [Código do tutorial](https://github.com/NirtonAfonso/Tutorial-Firebase)
+1. [Primeiro projeto Java comum](https://github.com/NirtonAfonso/Tutorial-Firebase/wiki/Projeto-Java-comum)
+2. [Primeiro projeto Maven e migração](https://github.com/NirtonAfonso/Tutorial-Firebase/wiki/Projeto-Maven)
+3. [Swing, eventos e fotos](https://github.com/NirtonAfonso/Tutorial-Firebase/wiki/Swing-e-fotos)
+4. [Exceções e recuperação](https://github.com/NirtonAfonso/Tutorial-Firebase/wiki/Tratamento-de-erros)
+5. [Banco de dados e Firestore](https://github.com/NirtonAfonso/Tutorial-Firebase/wiki/Banco-no-Firebase)
+6. [Firestore em Java comum](https://github.com/NirtonAfonso/Tutorial-Firebase/wiki/Firestore-sem-Maven)
+7. [Firestore com Maven](https://github.com/NirtonAfonso/Tutorial-Firebase/wiki/Firestore-com-Maven)
+8. [JavaFX](https://github.com/NirtonAfonso/Tutorial-Firebase/wiki/JavaFX)
+9. [Apuração e entrega](https://github.com/NirtonAfonso/Tutorial-Firebase/wiki/Roteiro-da-entrega)

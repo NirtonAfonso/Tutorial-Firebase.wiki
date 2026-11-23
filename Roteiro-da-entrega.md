@@ -2,6 +2,18 @@
 
 [Voltar ao roteiro](https://github.com/NirtonAfonso/Tutorial-Firebase/wiki) · [Aula anterior](https://github.com/NirtonAfonso/Tutorial-Firebase/wiki/JavaFX)
 
+**Arquivos desta prática** · [Exemplo Java comum](https://github.com/NirtonAfonso/Tutorial-Firebase/tree/main/exemplos/java-comum/07-apuracao) · [Exemplo Maven](https://github.com/NirtonAfonso/Tutorial-Firebase/tree/main/exemplos/maven/07-apuracao).
+
+## Uma linha do relatório começa bem antes da tabela
+
+A **zerésima** apresenta a situação inicial. Ela precisa mostrar também o candidato que recebeu zero votos. Por isso, comecem pelo cadastro de opções e atribuam zero a cada linha. Depois percorram as escolhas confirmadas daquele cargo e incrementem a linha correspondente. Se montarem as linhas a partir dos votos que já chegaram, a zerésima ficará vazia e candidatos sem votos desaparecerão do resultado.
+
+Abram a pasta **07-apuracao** da trilha escolhida. Em Java comum, executem `java src/Apuracao.java`. Em Maven, executem `mvn compile exec:java`. O programa exibe o relatório inicial e depois conta quatro escolhas fictícias para um cargo. Antes de rodar, anotem o resultado para `07, 07, BRANCO, NULO`. Confiram **50%** para `07`, **0%** para `12` e **25%** para cada uma das duas linhas restantes. Se o programa fizer divisão inteira antes de multiplicar por 100, o que acontece com uma linha que recebeu apenas um voto?
+
+![Exemplo de JTable com cabeçalhos e linhas, da documentação Swing](https://docs.oracle.com/javase/tutorial/figures/uiswing/components/BasicTable.png)
+
+Na imagem, identifiquem os títulos das colunas e o conteúdo de uma linha. Para a urna, usem colunas como **Candidato, Número, Votos e Percentual**. Mantenham o cálculo em um método que possa ser testado pelo console. A tabela da nova janela recebe o resultado já calculado. [Exemplo oficial de JTable da Oracle](https://docs.oracle.com/javase/tutorial/uiswing/components/table.html).
+
 Rodar o exemplo é o começo. No trabalho de vocês, a mesma pessoa vota em **dois cargos**, a urna tem abertura e encerramento e o resultado fica separado por cargo. Vou usar `vereador → prefeito` nos exemplos abaixo. Na AV3, as opções do enunciado são **vereador e prefeito** ou **governador e presidente**, sem segundo turno. Na extensão, escolham **um cargo proporcional e um majoritário** e usem candidatos e partidos fictícios.
 
 Podem seguir pelo [projeto Java comum](https://github.com/NirtonAfonso/Tutorial-Firebase/wiki/Projeto-Java-comum) ou pelo [projeto Maven](https://github.com/NirtonAfonso/Tutorial-Firebase/wiki/Projeto-Maven). Na documentação da equipe, registrem o caminho que escolheram, a versão do JDK e a configuração de conexão que outra pessoa precisa para executar o simulador.

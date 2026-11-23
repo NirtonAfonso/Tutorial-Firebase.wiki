@@ -2,6 +2,47 @@
 
 [Voltar ao roteiro](https://github.com/NirtonAfonso/Tutorial-Firebase/wiki) · [Aula anterior](https://github.com/NirtonAfonso/Tutorial-Firebase/wiki/Tratamento-de-erros) · [Conectar com Java comum](https://github.com/NirtonAfonso/Tutorial-Firebase/wiki/Firestore-sem-Maven) · [Conectar com Maven](https://github.com/NirtonAfonso/Tutorial-Firebase/wiki/Firestore-com-Maven)
 
+**Arquivos desta prática** · [Exemplo Java comum](https://github.com/NirtonAfonso/Tutorial-Firebase/tree/main/exemplos/java-comum/04-persistencia) · [Exemplo Maven](https://github.com/NirtonAfonso/Tutorial-Firebase/tree/main/exemplos/maven/04-persistencia).
+
+## O que precisa continuar existindo depois que a urna fecha?
+
+Se vocês guardarem o voto em uma variável, ele estará na memória do programa. Fechem o programa e iniciem outro processo: a nova execução começa com novas variáveis. **Persistir** é escrever a informação em um meio onde outra execução possa recuperá-la. Antes de criar qualquer conta, vamos observar essa diferença usando um arquivo local.
+
+Na pasta **04-persistencia** da trilha que escolheram, façam duas execuções, na ordem abaixo, usando o mesmo diretório.
+
+| Trilha | Primeira execução | Segunda execução |
+| --- | --- | --- |
+| Java comum | `java src/CadastroLocal.java gravar` | `java src/CadastroLocal.java` |
+| Maven | `mvn compile exec:java "-Dexec.args=gravar"` | `mvn compile exec:java` |
+
+Na primeira, o programa associa a chave `07` ao nome Júlia Horizonte em um mapa e grava o nome em `cadastro-de-treino.txt`. Na segunda, o mapa começa vazio, mas o arquivo ainda contém o nome. Tentem prever as duas linhas do console antes de executar. Esse arquivo mostra a ideia de **durabilidade**. Agora imaginem a dificuldade de combinar arquivos de várias máquinas, encontrar um candidato pelo número e controlar quem pode gravar. Um sistema de gerenciamento de banco de dados oferece operações e controles para lidar com essas tarefas.
+
+### Como organizar os dados da urna
+
+Um **banco de dados** armazena informações organizadas para consulta e alteração. Num banco relacional, costumamos modelar tabelas, linhas, colunas e relações entre chaves. O Firestore organiza os dados em **documentos** agrupados em **coleções**. Cada documento tem um **ID**, único dentro da coleção, e **campos** com nome e tipo. O caminho `candidatos_demo/07` identifica um documento. O campo `nome` dentro dele responde a outra pergunta: “Como mostrar esse candidato no visor?”. O ID `07` e o número inteiro `7` são representações diferentes. Para dígitos digitados em uma urna, a string preserva a escolha.
+
+```mermaid
+flowchart TD
+    E["Banco da eleição de treino"] --> C["Coleção candidatos_demo"]
+    E --> V["Coleção votos_demo"]
+    C --> J["Documento 07"]
+    C --> R["Documento 12"]
+    J --> N["nome, partido e foto"]
+    V --> I["Documento com ID da confirmação"]
+    I --> T["tipo e número"]
+```
+
+| Operação sobre dados | Exemplo da aula |
+| --- | --- |
+| Criar | Cadastrar Júlia no documento `07`. |
+| Ler | Abrir o documento ou listar os candidatos para montar a tela. |
+| Atualizar | Corrigir o campo `partido` do mesmo documento. |
+| Excluir | Remover um cadastro fictício criado só para praticar. |
+
+Essas quatro operações costumam aparecer com a sigla **CRUD**. Uma **consulta** seleciona dados por algum critério, por exemplo os votos de determinada eleição e cargo. Um **índice** é uma estrutura auxiliar para localizar resultados com eficiência. Já uma gravação **atômica** acontece por inteiro ou não se aplica. Se houver dois documentos, um para cada cargo de uma sessão, um lote atômico evita confirmar apenas metade. Voltaremos a isso no roteiro de entrega.
+
+**Confiram o modelo antes dos cliques.** Dois candidatos de cargos diferentes podem compartilhar um número? Sim. No treino há apenas um cargo. No trabalho, o caminho ou a chave deve identificar também o cargo e a eleição.
+
 Firebase é a plataforma. Para este roteiro, dentro dela vamos usar o **Cloud Firestore**, o banco NoSQL que aparece no projeto de extensão. Na AV3 o enunciado também traz um link do Realtime Database. Os dois serviços têm formatos e APIs diferentes. Para os exemplos abaixo, sigam pelo **Firestore**.
 
 Até cadastrar os candidatos, os passos abaixo valem para os dois caminhos. Depois disso, para **Java comum**, configurem [Authentication, regras e `.env` REST](https://github.com/NirtonAfonso/Tutorial-Firebase/wiki/Firestore-sem-Maven). Para **Maven**, sigam a configuração de conta de serviço mais abaixo.
@@ -46,7 +87,7 @@ Usem um projeto separado, dados fictícios e uma estação de desenvolvimento co
 
 ### Maven · configurar o arquivo `.env`
 
-Na raiz do projeto Maven, onde fica o `pom.xml`, façam uma cópia do [`.env.example`](https://github.com/NirtonAfonso/Tutorial-Firebase/blob/main/.env.example) chamada `.env`.
+Na pasta `exemplos/maven/05-firestore`, ao lado do `pom.xml`, façam uma cópia do [`.env.example`](https://github.com/NirtonAfonso/Tutorial-Firebase/blob/main/exemplos/maven/05-firestore/.env.example) chamada `.env`.
 
 ```powershell
 Copy-Item .env.example .env

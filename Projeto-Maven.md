@@ -2,6 +2,28 @@
 
 [Voltar ao roteiro](https://github.com/NirtonAfonso/Tutorial-Firebase/wiki) · [Projeto Java comum](https://github.com/NirtonAfonso/Tutorial-Firebase/wiki/Projeto-Java-comum) · [Próxima aula: Swing](https://github.com/NirtonAfonso/Tutorial-Firebase/wiki/Swing-e-fotos)
 
+**Arquivos desta prática** · [Exemplo Maven](https://github.com/NirtonAfonso/Tutorial-Firebase/tree/main/exemplos/maven/01-primeiro-botao). Para a segunda janela, abram também [Exemplo Maven](https://github.com/NirtonAfonso/Tutorial-Firebase/tree/main/exemplos/maven/02-swing-e-fotos).
+
+Dentro de `exemplos/maven/01-primeiro-botao`, executem `mvn clean compile exec:java`. Ao clicar em **7**, o visor muda de `_` para `7`. Fechem essa janela antes de passar para o segundo projeto, que acrescenta o teclado e as fotos.
+
+## Por que existe um arquivo de projeto?
+
+Imaginem que um integrante tem todos os JARs em Downloads e envia só os arquivos `.java` para o grupo. O colega abre a mesma classe e o compilador marca um `import` em vermelho. Falta descrever **de que aquela classe depende**. O Maven lê essa descrição no POM (*Project Object Model*), procura os artefatos pela identificação e versão e prepara a compilação. A primeira resolução costuma precisar de internet. Os arquivos baixados ficam no repositório local, normalmente em `.m2/repository` dentro da pasta do usuário.
+
+Uma **dependência** fornece classes usadas pelo programa. Uma dependência **transitiva** é uma biblioteca exigida por outra. Um **plugin** executa uma tarefa do processo de construção. No exemplo do primeiro botão, o POM define o compilador e como iniciar o `main`. O POM de Firestore acrescenta o Admin SDK. Abram os dois POMs lado a lado e procurem qual bloco aparece apenas no segundo.
+
+```mermaid
+flowchart TD
+    P["pom.xml do exemplo"] --> D["Dependências e versões"]
+    P --> F["Plugins e fases"]
+    D --> C["Classpath de compilação"]
+    C --> B["compile gera as classes"]
+    F --> B
+    B --> T["test e package"]
+```
+
+**Leiam um comando.** Em `mvn clean compile exec:java`, `clean` limpa arquivos gerados, `compile` percorre as fases necessárias para compilar, e `exec:java` é um objetivo de plugin que inicia a classe principal. Para perceber o efeito, executem `mvn clean`, olhem a pasta do exemplo, e depois `mvn compile`. A pasta `target/classes` volta a existir.
+
 Se o Java já rodava no seu computador e passou a dar erro quando você mandou o projeto para um colega, vocês provavelmente esbarraram no problema que o Maven ajuda a resolver. Lembram dos arquivos `.jar` adicionados manualmente na IDE? Com o Maven, o grupo declara as bibliotecas e suas versões no `pom.xml`. A IDE ou o Maven baixa as bibliotecas necessárias, inclusive as dependências que elas usam. Assim o grupo compila com as mesmas versões.
 
 A migração é uma opção para o grupo. Se vocês já têm as telas em um projeto comum e querem seguir nele, façam a [outra trilha](https://github.com/NirtonAfonso/Tutorial-Firebase/wiki/Projeto-Java-comum). Para a prática com Maven, o Firestore usa o Admin SDK e o JavaFX entra pelo POM.
@@ -19,10 +41,10 @@ Neste roteiro, usem **JDK 21**. É o JDK que traz o `javac`. Em `mvn -version`, 
 ## Abrir o código que deixei no repositório
 
 1. Baixem ou clonem o repositório e descompactem, se necessário.
-2. No IntelliJ, usem **File → Open** e apontem para a pasta que contém `pom.xml`. Aceitem abrir como projeto Maven se aparecer essa escolha.
+2. No IntelliJ, usem **File → Open** e abram a pasta `exemplos/maven/02-swing-e-fotos`, que contém o POM e as fotos da aula de Swing. Aceitem abrir como projeto Maven se aparecer essa escolha.
 3. Em **File → Project Structure → Project**, escolham o JDK 21. Se o Java do Maven for outro, confiram **Settings → Build, Execution, Deployment → Build Tools → Maven → Runner → JRE**.
 4. Abram **View → Tool Windows → Maven** e usem **Reload All Maven Projects** se a importação ainda estiver pendente. Na primeira vez, o download pode levar alguns minutos.
-5. Na janela Maven, abram **Lifecycle** e executem **compile**. Em seguida, abram [UrnaSwing.java](https://github.com/NirtonAfonso/Tutorial-Firebase/blob/main/src/main/java/br/edu/urna/swing/UrnaSwing.java) e usem o triângulo verde ao lado do `main`. No terminal, os equivalentes são `mvn clean compile` e `mvn exec:java`.
+5. Na janela Maven, abram **Lifecycle** e executem **compile**. Em seguida, abram [UrnaSwing.java](https://github.com/NirtonAfonso/Tutorial-Firebase/blob/main/exemplos/maven/02-swing-e-fotos/src/main/java/br/edu/urna/swing/UrnaSwing.java) e usem o triângulo verde ao lado do `main`. No terminal, os equivalentes são `mvn clean compile` e `mvn exec:java`.
 
 ![Janela Maven do IntelliJ com os objetivos de compilação](https://resources.jetbrains.com/help/img/idea/2026.3/maven_structure.png)
 
@@ -45,7 +67,7 @@ No `pom.xml`, `groupId` identifica o grupo, `artifactId` identifica o projeto e 
 </properties>
 ```
 
-As bibliotecas entram em `<dependencies>`. Por exemplo, o Admin SDK usa as coordenadas `com.google.firebase:firebase-admin`. Consultem o [pom.xml deste roteiro](https://github.com/NirtonAfonso/Tutorial-Firebase/blob/main/pom.xml) para ver o bloco completo com a versão. Swing faz parte do JDK. Para usar Swing em um projeto Maven, nenhum JAR de Swing precisa entrar no POM. JavaFX tem dependências próprias, apresentadas na aula 6.
+As bibliotecas entram em `<dependencies>`. Por exemplo, o Admin SDK usa as coordenadas `com.google.firebase:firebase-admin`. Consultem o [POM do laboratório de Firestore](https://github.com/NirtonAfonso/Tutorial-Firebase/blob/main/exemplos/maven/05-firestore/pom.xml) para ver o bloco completo com a versão. Swing faz parte do JDK. Para usar Swing em um projeto Maven, nenhum JAR de Swing precisa entrar no POM. JavaFX tem dependências próprias, apresentadas na aula 6.
 
 ## Migrar o projeto Java que já está pronto
 
