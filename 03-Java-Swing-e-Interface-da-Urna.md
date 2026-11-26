@@ -120,7 +120,7 @@ botaoSete.addActionListener(new ActionListener() {
 
 Abra e execute **[PrimeiraJanela.java](https://github.com/NirtonAfonso/Tutorial-Firebase/blob/main/exemplos/java-comum/01-swing-basico/src/br/edu/urna/swingbasico/PrimeiraJanela.java)** (na pasta `01-swing-basico`).
 
-![Primeira janela Swing funcionando](https://raw.githubusercontent.com/NirtonAfonso/Tutorial-Firebase/main/imagens/swing-01-primeira-janela.png)
+![Primeira janela Swing funcionando](imagens/swing-01-primeira-janela.png)
 
 Observe os 5 passos que toda janela Swing repete:
 1. Configurar o `JFrame`: `setTitle(...)`, `setSize(largura, altura)`, `setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE)` e `setLocationRelativeTo(null)` (centraliza na tela).
@@ -137,7 +137,7 @@ Observe os 5 passos que toda janela Swing repete:
 
 Agora execute **[ExemploLayouts.java](https://github.com/NirtonAfonso/Tutorial-Firebase/blob/main/exemplos/java-comum/01-swing-basico/src/br/edu/urna/swingbasico/ExemploLayouts.java)**. Ele mostra como um `BorderLayout` combinado com um `GridLayout(4, 3, 6, 6)` já cria o esqueleto visual da urna eletrônica!
 
-![Demonstração de BorderLayout e GridLayout combinados](https://raw.githubusercontent.com/NirtonAfonso/Tutorial-Firebase/main/imagens/swing-02-layouts-combinados.png)
+![Demonstração de BorderLayout e GridLayout combinados](imagens/swing-02-layouts-combinados.png)
 
 ---
 
@@ -166,15 +166,15 @@ flowchart TD
 
 **1. Enquanto ainda faltam dígitos (`910__`)** — nenhuma foto aparece e `CONFIRMA` fica bloqueado:
 
-![Urna durante a digitação incompleta](https://raw.githubusercontent.com/NirtonAfonso/Tutorial-Firebase/main/imagens/swing-03-urna-digitando.png)
+![Urna durante a digitação incompleta](imagens/swing-03-urna-digitando.png)
 
 **2. No exato instante em que completa o 5º dígito (`91001`)** — busca o candidato na lista e carrega o PNG redimensionado:
 
-![Urna exibindo nome, partido e foto automaticamente ao completar 91001](https://raw.githubusercontent.com/NirtonAfonso/Tutorial-Firebase/main/imagens/swing-04-urna-foto-completa.png)
+![Urna exibindo nome, partido e foto automaticamente ao completar 91001](imagens/swing-04-urna-foto-completa.png)
 
 **3. Quando completa os 5 dígitos mas o número não existe (`99998`)** — avisa que o voto será NULO se confirmar:
 
-![Urna exibindo aviso de número errado e voto nulo](https://raw.githubusercontent.com/NirtonAfonso/Tutorial-Firebase/main/imagens/swing-05-urna-voto-nulo.png)
+![Urna exibindo aviso de número errado e voto nulo](imagens/swing-05-urna-voto-nulo.png)
 
 ### O trecho-chave do código (`atualizarVisor` e `carregarFotoCandidato`):
 

@@ -36,7 +36,7 @@ A solução profissional é **separar responsabilidades em camadas**.
 
 O enunciado da AV3 (página 5, item 1.0) pede expressamente a aplicação do **padrão MVC**:
 
-![Arquitetura em Camadas: Padrão MVC e Proxy de Banco de Dados](https://raw.githubusercontent.com/NirtonAfonso/Tutorial-Firebase/main/imagens/diagrama-mvc-proxy.png)
+![Arquitetura em Camadas: Padrão MVC e Proxy de Banco de Dados](imagens/diagrama-mvc-proxy.png)
 
 Veja o papel de cada pacote no nosso projeto:
 
@@ -50,36 +50,77 @@ Veja o papel de cada pacote no nosso projeto:
 
 ---
 
-## 3. O Padrão Proxy + Interface (`UrnaRepository`)
+## 3. O Padrão Proxy de Serviço (`ServiceCandidatoProxy`) + Interfaces
 
-Lembra da nossa **Aula 07 de POO (Interfaces e Polimorfismo)**? É aqui que aquele conceito brilha na prática!
+Lembra da nossa **Aula 07 de POO (Interfaces e Polimorfismo)**? É exatamente aqui que esse conceito faz toda a diferença na arquitetura do projeto!
 
-Em vez de a tela ou o controlador chamarem diretamente métodos do Firebase, criamos uma **interface** chamada **`UrnaRepository`**:
+Para ilustrar como isso funciona na prática, vamos usar a mesma ideia arquitetural do projeto real de referência **[NirtonAfonso/urna-eletronica](https://github.com/NirtonAfonso/urna-eletronica)** (originalmente feito em Java Swing + MongoDB) e adaptá-la para **Cloud Firestore + `.env`**:
+
+Naquela arquitetura em camadas, temos:
+1. **`presentation` / `view` (Interface Gráfica Swing):** Exibe os componentes e captura os cliques. **Nunca instancia o banco de dados diretamente!**
+2. **`service` (Classe Proxy — ex: `ServiceCandidatoProxy`):** Atua como **intermediária (proxy)** entre a interface gráfica e a camada de persistência. Ela recebe os pedidos da tela, valida as regras e **lança exceções personalizadas claras** (`CandidatoInexistenteException`, `NumeroErradoException`, `BancoDadosException`) quando algo não existe ou falha.
+3. **`common / interfaces` (Contrato — ex: `UrnaRepository`):** Define o que a persistência precisa saber fazer (`listarCandidatos`, `buscarCandidatoPorNumero`, `buscarPartidoPorNumero`, `salvarVoto`, `listarVotos`).
+4. **`persistence` (Acesso ao Banco — ex: `FirestoreProxy`, `FirestoreProxyRest` ou `MemoriaUrnaProxy`):** É a única camada que conhece o banco real (Cloud Firestore ou memória) e lê as configurações do `.env`.
+
+### Veja o código da classe Proxy (`ServiceCandidatoProxy.java`)
+
+Baseada diretamente na ideia da classe `ServiceCandidato` do repositório `urna-eletronica`, já evoluída para trabalhar com interface (`UrnaRepository`) e boas práticas de banco em nuvem:
 
 ```java
-public interface UrnaRepository {
-    List<Candidato> listarCandidatos() throws BancoDadosException;
-    void salvarVoto(Voto voto) throws BancoDadosException;
-    List<Voto> listarVotos() throws BancoDadosException;
+public class ServiceCandidatoProxy {
+
+    private UrnaRepository persistencia;
+
+    // Recebe qualquer persistencia (Memoria ou Firebase) via polimorfismo!
+    public ServiceCandidatoProxy(UrnaRepository persistencia) {
+        this.persistencia = persistencia;
+    }
+
+    public String obterInformacoesCandidato(String numero) throws CandidatoInexistenteException {
+        // Boa pratica: faz a consulta UMA unica vez e guarda o resultado em variavel
+        // (evita chamar o banco duas vezes — economiza leituras no Firebase!)
+        String candidatoEncontrado = persistencia.buscarCandidatoPorNumero(numero);
+        if (candidatoEncontrado == null) {
+            throw new CandidatoInexistenteException("CANDIDATO INEXISTENTE para o numero: " + numero);
+        }
+        return candidatoEncontrado;
+    }
+
+    public String obterInformacoesPartido(String numeroPartido) throws NumeroErradoException {
+        String partidoEncontrado = persistencia.buscarPartidoPorNumero(numeroPartido);
+        if (partidoEncontrado == null) {
+            throw new NumeroErradoException("NUMERO ERRADO: nenhum partido cadastrado com " + numeroPartido);
+        }
+        return partidoEncontrado;
+    }
 }
 ```
 
-Em seguida, criamos uma **classe Proxy** que implementa essa interface e atua como **intermediária oficial** entre o seu sistema e o banco de dados:
-- Durante o desenvolvimento das telas, usamos **`MemoriaUrnaProxy`** (guarda tudo em `ArrayList`, roda offline em 1 segundo).
-- Quando o Firebase estiver pronto, trocamos **uma única linha** no `main()` para usar **`FirestoreProxy`** (Maven) ou **`FirestoreProxyRest`** (Java comum)!
+### Evolução importante: de banco local (MongoDB) para nuvem (Firebase + `.env`)
+
+Compare como essa separação facilita evoluir o projeto sem quebrar a interface gráfica:
+
+| Aspecto | Projeto local tradicional (ex: MongoDB) | Projeto em nuvem com Boas Práticas (Firebase) |
+| :--- | :--- | :--- |
+| **Conexão** | URL local escrita no código (`mongodb://localhost:27017`) | Lida externamente do arquivo **`.env`** via `ConfiguracaoEnv` |
+| **Camada de serviço (Proxy)** | `ServiceCandidato` valida retornos `null` e lança `CandidatoInexistenteException` / `NumeroErradoException` | `ServiceCandidatoProxy` mantém exatamente a mesma proteção, mas guarda o resultado em variável para consultar o banco **1 vez só** |
+| **Camada de persistência** | Classe `Votacao` implementando interfaces de consulta/votação | `FirestoreProxy` (Maven) ou `FirestoreProxyRest` (Java comum) implementando `UrnaRepository` |
+| **Troca entre testes e produção** | Precisava do banco rodando local | Troca **1 única linha** no `main()`: `new MemoriaUrnaProxy()` ↔ `new FirestoreProxy(...)`! |
 
 ```java
 // Para testar localmente sem internet:
-UrnaRepository repositorio = new MemoriaUrnaProxy();
+UrnaRepository persistencia = new MemoriaUrnaProxy();
+ServiceCandidatoProxy servico = new ServiceCandidatoProxy(persistencia);
 
-// Para rodar conectado ao Firebase real (troca apenas ESTA linha!):
-// UrnaRepository repositorio = new FirestoreProxy(FirebaseConexao.obterFirestore());
+// Para rodar conectado ao Firebase real (muda apenas a persistencia injetada!):
+// UrnaRepository persistencia = new FirestoreProxy(FirebaseConexao.obterFirestore());
+// ServiceCandidatoProxy servico = new ServiceCandidatoProxy(persistencia);
 ```
 
-**Vantagens da classe Proxy de banco:**
-1. A tela Swing e o `EleicaoController` **não precisam mudar nenhuma linha** quando você muda do modo em memória para o Firebase!
-2. Toda tradução entre objetos Java (`Candidato`, `Voto`) e documentos do Firestore fica centralizada em um único lugar.
-3. Toda exceção técnica de rede ou do SDK do Firebase é convertida pelo Proxy em `BancoDadosException` com mensagem clara.
+**Vantagens da classe Proxy + Interface:**
+1. A tela Swing **nunca recebe `null` solto** nem precisa saber se os dados vieram de memória, MongoDB ou Cloud Firestore.
+2. Toda validação de negócio e lançamento de exceções (`CandidatoInexistenteException`, `NumeroErradoException`) fica concentrada no Proxy.
+3. Economiza consultas na nuvem (1 leitura por busca, em vez de consultar uma vez no `if` e outra no `return`!).
 4. Na apresentação do trabalho, você consegue explicar perfeitamente onde estão **Abstração**, **Encapsulamento**, **Herança** e **Polimorfismo**!
 
 ---
@@ -105,7 +146,7 @@ String caminhoChave = configuracao.obterObrigatorio("FIREBASE_CREDENTIALS");
 
 Abra a pasta **`04-leitura-env-e-proxy`** (em `java-comum` ou `maven`) e execute **[MainTesteProxy.java](https://github.com/NirtonAfonso/Tutorial-Firebase/blob/main/exemplos/java-comum/04-leitura-env-e-proxy/src/br/edu/urna/proxy/MainTesteProxy.java)**.
 
-Você verá no console:
+Você verá no console o leitor de `.env` funcionando e o **`ServiceCandidatoProxy`** tanto em consultas válidas quanto lançando `NumeroErradoException` e `CandidatoInexistenteException` para números inválidos:
 
 ```text
 === 1. Testando leitura de configuracao (.env) ===
@@ -114,13 +155,20 @@ Projeto Firebase : urna-poo-grupo-01
 Caminho da chave : C:\credenciais\urna-firebase-chave.json
 Ambiente         : DESENVOLVIMENTO
 
-=== 2. Testando o padrao Proxy com Interface ===
-Candidatos carregados:
+=== 2. Testando a camada Proxy (ServiceCandidatoProxy -> UrnaRepository) ===
+Candidatos disponiveis:
  - 91001 - Golfe (PEsp)
  - 91002 - Beisebol (PEsp)
  - 92001 - Rock (PMus)
-[MemoriaUrnaProxy] Salvando voto em memoria: 91001
-[MemoriaUrnaProxy] Salvando voto em memoria: BRANCO
+ - 93001 - Astronauta (PProf)
+Partido 91     : PEsp - Partido dos Esportes
+Candidato 91001: 91001 - Golfe (PEsp)
+[Persistencia] Salvando voto no repositorio: 91001
+[Persistencia] Salvando voto no repositorio: BRANCO
+Tentando buscar partido 88...
+[EXCECAO CAPTURADA] NUMERO ERRADO: nenhum partido cadastrado com 88
+Tentando buscar candidato 99998...
+[EXCECAO CAPTURADA] CANDIDATO INEXISTENTE para o numero: 99998
 Total de votos gravados: 2
 ```
 

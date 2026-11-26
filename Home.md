@@ -23,7 +23,7 @@ As duas turmas desenvolvem a mesma base técnica (**Urna Eletrônica Simplificad
 
 Como não chegamos a ver **Maven** em sala de aula, muitos grupos provavelmente já começaram um **projeto Java comum** (importando bibliotecas `.jar` manualmente). Pensando nisso, **todo o tutorial e todos os códigos de exemplo estão disponíveis nas duas versões**:
 
-![Comparativo entre Projeto Java Comum e Projeto Maven](https://raw.githubusercontent.com/NirtonAfonso/Tutorial-Firebase/main/imagens/diagrama-java-comum-vs-maven.png)
+![Comparativo entre Projeto Java Comum e Projeto Maven](imagens/diagrama-java-comum-vs-maven.png)
 
 - **Se o seu grupo já está com um projeto Java normal** no IntelliJ ou NetBeans e quer continuar nele sem migrar → comece pela **[Aula 01 — Projeto Java Comum](01-Projeto-Java-Comum)** e depois conecte ao banco pela **[Aula 07 — Firebase sem Maven](07-Conectando-Java-ao-Firebase-Sem-Maven)**.
 - **Se o seu grupo quer usar Maven (ou migrar o projeto atual para Maven)** para gerenciar dependências automaticamente → comece pela **[Aula 02 — Projeto Maven e Migração](02-Projeto-Maven-e-Migracao)** e depois conecte ao banco pela **[Aula 08 — Firebase com Maven](08-Conectando-Java-ao-Firebase-Com-Maven)**.
