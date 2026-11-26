@@ -70,7 +70,7 @@ No enunciado da **AV3** aparecem links tanto do **Realtime Database** quanto do 
 
 Antes de clicar no console, precisamos desenhar como os dados ficarão organizados. Para a nossa urna, precisamos de apenas **duas coleções** no banco `(default)`:
 
-![Modelagem NoSQL do Cloud Firestore para a Urna](imagens/diagrama-modelo-firestore.png)
+![Modelagem NoSQL do Cloud Firestore para a Urna](https://raw.githubusercontent.com/wiki/NirtonAfonso/Tutorial-Firebase/imagens/diagrama-modelo-firestore.png)
 
 ### Coleção 1: `candidatos`
 Guarda os candidatos fictícios cadastrados pela equipe. Cada documento representa um candidato:
@@ -99,7 +99,7 @@ Você **não precisa criar esta coleção manualmente**! Assim que o seu program
 
 Veja o resumo visual dos 5 passos que vamos fazer agora:
 
-![Roteiro visual dos 5 passos no Console Firebase](imagens/diagrama-passos-firebase.png)
+![Roteiro visual dos 5 passos no Console Firebase](https://raw.githubusercontent.com/wiki/NirtonAfonso/Tutorial-Firebase/imagens/diagrama-passos-firebase.png)
 
 ### Passo 1: Criar o projeto no Firebase
 1. Acesse **[https://console.firebase.google.com/](https://console.firebase.google.com/)** e entre com sua conta Google.
@@ -157,7 +157,7 @@ Com o banco criado, você verá a aba **Dados** com três colunas: **Coleções*
 
 Uma das regras de ouro do desenvolvimento profissional (e exigida no nosso trabalho!) é: **NUNCA coloque senhas, chaves de API ou arquivos JSON privados do Firebase dentro do código Java nem no GitHub!**
 
-![Boas práticas de segurança: o que vai para o GitHub vs o que fica local](imagens/diagrama-seguranca-env.png)
+![Boas práticas de segurança: o que vai para o GitHub vs o que fica local](https://raw.githubusercontent.com/wiki/NirtonAfonso/Tutorial-Firebase/imagens/diagrama-seguranca-env.png)
 
 ### Como funciona o trio `.env` + `.env.example` + `.gitignore`:
 1. **`.env`** → Fica **somente no seu computador** (na raiz do projeto), contendo as credenciais reais do seu projeto Firebase.

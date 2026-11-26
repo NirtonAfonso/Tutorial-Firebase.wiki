@@ -53,7 +53,7 @@ Conforme o conteúdo da nossa **Aula 08 de POO**, classificamos as situações a
 
 Toda exceção em Java é uma classe que herda de `java.lang.Throwable`. Entender essa árvore é fundamental:
 
-![Hierarquia de Exceções em Java](imagens/diagrama-hierarquia-excecoes.png)
+![Hierarquia de Exceções em Java](https://raw.githubusercontent.com/wiki/NirtonAfonso/Tutorial-Firebase/imagens/diagrama-hierarquia-excecoes.png)
 
 ### Diferença entre *Checked* e *Unchecked*
 

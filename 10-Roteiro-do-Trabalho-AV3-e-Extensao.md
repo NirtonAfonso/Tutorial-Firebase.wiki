@@ -54,11 +54,11 @@ br.edu.urna.trabalho/
 
 **Tela da Urna aberta após informar a senha `99999` (mostrando foto e dados do Vereador `91001`):**
 
-![Tela da Urna Eletrônica MVC aberta em votação](imagens/swing-06-urna-trabalho-mvc.png)
+![Tela da Urna Eletrônica MVC aberta em votação](https://raw.githubusercontent.com/wiki/NirtonAfonso/Tutorial-Firebase/imagens/swing-06-urna-trabalho-mvc.png)
 
 **Nova janela do Relatório Final separado por cargo (`JTabbedPane` + `JTable` + texto no formato oficial):**
 
-![Janela de Relatório Final com abas por cargo e formato oficial da AV3](imagens/swing-07-relatorio-apuracao.png)
+![Janela de Relatório Final com abas por cargo e formato oficial da AV3](https://raw.githubusercontent.com/wiki/NirtonAfonso/Tutorial-Firebase/imagens/swing-07-relatorio-apuracao.png)
 
 ### Fluxo completo da eleição controlado pelo `EleicaoController`:
 

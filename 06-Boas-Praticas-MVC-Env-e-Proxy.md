@@ -36,7 +36,7 @@ A solução profissional é **separar responsabilidades em camadas**.
 
 O enunciado da AV3 (página 5, item 1.0) pede expressamente a aplicação do **padrão MVC**:
 
-![Arquitetura em Camadas: Padrão MVC e Proxy de Banco de Dados](imagens/diagrama-mvc-proxy.png)
+![Arquitetura em Camadas: Padrão MVC e Proxy de Banco de Dados](https://raw.githubusercontent.com/wiki/NirtonAfonso/Tutorial-Firebase/imagens/diagrama-mvc-proxy.png)
 
 Veja o papel de cada pacote no nosso projeto:
 
